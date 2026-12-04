@@ -24,7 +24,7 @@ Pour chaque épisode, le dossier contient :
 | `episode_N_<titre>.mp4` | la vidéo finale (H.264 + AAC, sonie −14 LUFS, comme le recommande TikTok) |
 | `episode_N_<titre>.srt` | les sous-titres classiques |
 | `episode_N_<titre>.ass` | les sous-titres karaoké, mot par mot, avec les couleurs de mise en valeur |
-| `audio_epN.wav` | le mixage final |
+| `audio_epN.wav` | le mixage final (produit localement, non versionné) |
 | `musique_epN.mid` | la partition (MIDI) |
 
 Les sous-titres sont **incrustés** dans la vidéo. Les fichiers `.srt` et `.ass` servent à une autre plateforme ou à une retouche.
@@ -91,6 +91,7 @@ python serie.py --episodes 2        # un seul épisode
 python serie.py --apercu 1:12.5     # une image PNG de l'épisode 1 à t = 12,5 s
 python serie.py --audio-seulement   # voix, musique, mixage et sous-titres
 python serie.py --refaire-3d        # refaire les modèles et décors 3D (environ 1 h)
+python serie.py --4k                # ajoute une version 2160×3840 de chaque épisode (agrandissement)
 ```
 
 Le script vérifie que chaque épisode dure entre 45 et 60 secondes.
@@ -123,6 +124,6 @@ Le modèle ONNX est modifié pour exposer la durée de chaque phonème. On en d�
 
 ### Limites
 
-- **Résolution** : la vidéo est en 1080×1920, la résolution native de TikTok, qui recompresse de toute façon en 1080p. Un vrai rendu 4K de chaque image prendrait des dizaines d'heures sur un processeur sans carte graphique.
+- **Résolution** : la vidéo est en 1080×1920, la résolution native de TikTok, qui recompresse de toute façon en 1080p. L'option `--4k` produit une version 2160×3840 par agrandissement (Lanczos + accentuation), sans détail supplémentaire. Un vrai rendu 4K de chaque image prendrait des dizaines d'heures sur un processeur sans carte graphique.
 - **Animation** : les personnages 3D sont rendus dans chaque expression, puis animés au montage (respiration, marche, vol, bouche, clignements, battements d'ailes). C'est de l'animation « 2,5D », pas une animation squelettique image par image.
 - **Voix** : elles sont synthétiques. Pour une diffusion professionnelle, on peut les remplacer par des comédiens : `voix.py` n'a besoin que d'un fichier WAV par réplique.

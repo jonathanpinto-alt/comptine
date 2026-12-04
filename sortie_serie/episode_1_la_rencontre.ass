@@ -1,0 +1,42 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TikTok,Fredoka,86,&H00FFFFFF,&H00FFFFFF,&H00140810,&H96000000,-1,0,0,0,100,100,0,0,1,8,4,5,80,80,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.76,0:00:01.96,TikTok,nar,0,0,0,,{\pos(540,1344)\fad(60,80)}{\c&H00FFFFFF&}{\k48}CERTAINES {\c&H00FFD76E&}{\k52}LUMIÈRES...
+Dialogue: 0,0:00:02.07,0:00:02.89,TikTok,nar,0,0,0,,{\pos(540,1344)\fad(60,80)}{\c&H00FFFFFF&}{\k15}NE {\c&H00FFFFFF&}{\k38}DEVRAIENT {\c&H00FFFFFF&}{\k28}JAMAIS
+Dialogue: 0,0:00:02.90,0:00:03.80,TikTok,nar,0,0,0,,{\pos(540,1344)\fad(60,80)}{\c&H00FFFFFF&}{\k23}ÊTRE {\c&H0040CEFF&}{\k48}TROUVÉES.
+Dialogue: 0,0:00:07.81,0:00:09.02,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H00FFFFFF&}{\k25}NÉO {\c&H00FFFFFF&}{\k35}VIVAIT {\c&H00FFFFFF&}{\k47}SEUL,
+Dialogue: 0,0:00:09.03,0:00:09.55,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H00FFFFFF&}{\k10}AU {\c&H00FFFFFF&}{\k20}CŒUR {\c&H00FFFFFF&}{\k7}DE {\c&H00FFFFFF&}{\k10}LA
+Dialogue: 0,0:00:09.56,0:00:10.68,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H0040CEFF&}{\k25}FORÊT {\c&H0040CEFF&}{\k68}ENCHANTÉE.
+Dialogue: 0,0:00:11.07,0:00:11.82,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H00FFFFFF&}{\k28}CHAQUE {\c&H00FFFFFF&}{\k38}SOIR,
+Dialogue: 0,0:00:11.83,0:00:13.38,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H00FFFFFF&}{\k15}IL {\c&H00FFFFFF&}{\k42}REGARDAIT {\c&H00FFFFFF&}{\k20}LES {\c&H00FFFFFF&}{\k57}ÉTOILES...
+Dialogue: 0,0:00:13.51,0:00:14.30,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H00FFFFFF&}{\k12}EN {\c&H00FFFFFF&}{\k30}RÊVANT {\c&H00FFFFFF&}{\k33}D'AVOIR
+Dialogue: 0,0:00:14.31,0:00:14.99,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H0040CEFF&}{\k15}UN {\c&H0040CEFF&}{\k33}AMI.
+Dialogue: 0,0:00:16.87,0:00:17.43,TikTok,neo,0,0,0,,{\pos(540,1536)\fad(60,80)}{\c&H00FFFFFF&}{\k22}HEIN ? {\c&H00FFFFFF&}{\k15}C'EST {\c&H00FFFFFF&}{\k12}QUOI,
+Dialogue: 0,0:00:17.44,0:00:18.43,TikTok,neo,0,0,0,,{\pos(540,1536)\fad(60,80)}{\c&H00FFFFFF&}{\k20}CETTE {\c&H00FFD76E&}{\k59}LUMIÈRE ?
+Dialogue: 0,0:00:19.83,0:00:20.93,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H00FFFFFF&}{\k18}UNE {\c&H00FFFFFF&}{\k42}LUMIÈRE {\c&H00FFFFFF&}{\k30}BLEUE...
+Dialogue: 0,0:00:21.12,0:00:21.71,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H00FFFFFF&}{\k15}QUI {\c&H00FFFFFF&}{\k27}BATTAIT {\c&H00FFFFFF&}{\k15}COMME
+Dialogue: 0,0:00:21.72,0:00:22.54,TikTok,nar,0,0,0,,{\pos(540,576)\fad(60,80)}{\c&H0040CEFF&}{\k18}UN {\c&H0040CEFF&}{\k44}CŒUR.
+Dialogue: 0,0:00:24.12,0:00:24.73,TikTok,neo,0,0,0,,{\pos(540,614)\fad(60,80)}{\c&H00FFFFFF&}{\k20}UNE {\c&H0040CEFF&}{\k32}CAGE ?!
+Dialogue: 0,0:00:24.74,0:00:25.31,TikTok,neo,0,0,0,,{\pos(540,614)\fad(60,80)}{\c&H00FFFFFF&}{\k10}IL {\c&H00FFFFFF&}{\k5}Y {\c&H00FFFFFF&}{\k10}A {\c&H00FFFFFF&}{\k30}QUELQU'UN
+Dialogue: 0,0:00:25.32,0:00:26.09,TikTok,neo,0,0,0,,{\pos(540,614)\fad(60,80)}{\c&H00FFFFFF&}{\k57}LÀ-DEDANS !
+Dialogue: 0,0:00:28.01,0:00:28.97,TikTok,luna,0,0,0,,{\pos(540,1612)\fad(60,80)}{\c&H00FFFFFF&}{\k60}AIDE-MOI... {\c&H00FFFFFF&}{\k20}S'IL {\c&H00FFFFFF&}{\k10}TE
+Dialogue: 0,0:00:28.98,0:00:29.58,TikTok,luna,0,0,0,,{\pos(540,1612)\fad(60,80)}{\c&H00FFFFFF&}{\k39}PLAÎT.
+Dialogue: 0,0:00:31.10,0:00:31.66,TikTok,neo,0,0,0,,{\pos(540,614)\fad(60,80)}{\c&H00FFFFFF&}{\k27}TIENS {\c&H00FFFFFF&}{\k23}BON.
+Dialogue: 0,0:00:31.67,0:00:32.49,TikTok,neo,0,0,0,,{\pos(540,614)\fad(60,80)}{\c&H00FFFFFF&}{\k12}JE {\c&H00FFFFFF&}{\k12}VAIS {\c&H00FFFFFF&}{\k15}TE {\c&H0040CEFF&}{\k38}SORTIR
+Dialogue: 0,0:00:32.50,0:00:33.15,TikTok,neo,0,0,0,,{\pos(540,614)\fad(60,80)}{\c&H0040CEFF&}{\k15}DE {\c&H0040CEFF&}{\k30}LÀ !
+Dialogue: 0,0:00:35.92,0:00:37.31,TikTok,neo,0,0,0,,{\pos(540,633)\fad(60,80)}{\c&H00FFFFFF&}{\k100}WAOUH... {\c&H00FFFFFF&}{\k12}TU {\c&H00FFFFFF&}{\k5}AS {\c&H00FFFFFF&}{\k17}DES
+Dialogue: 0,0:00:37.32,0:00:37.87,TikTok,neo,0,0,0,,{\pos(540,633)\fad(60,80)}{\c&H00FFD76E&}{\k35}AILES !
+Dialogue: 0,0:00:38.25,0:00:39.39,TikTok,luna,0,0,0,,{\pos(540,633)\fad(60,80)}{\c&H00FFFFFF&}{\k52}MERCI... {\c&H00FFFFFF&}{\k41}NÉO.
+Dialogue: 0,0:00:39.95,0:00:41.27,TikTok,neo,0,0,0,,{\pos(540,633)\fad(60,80)}{\c&H00FFFFFF&}{\k109}ATTENDS... {\c&H00FFFFFF&}{\k20}COMMENT
+Dialogue: 0,0:00:41.28,0:00:42.36,TikTok,neo,0,0,0,,{\pos(540,633)\fad(60,80)}{\c&H00FFFFFF&}{\k15}TU {\c&H00FFFFFF&}{\k23}CONNAIS {\c&H0040CEFF&}{\k20}MON {\c&H0040CEFF&}{\k30}NOM ?
+Dialogue: 0,0:00:43.76,0:00:45.42,TikTok,luna,0,0,0,,{\pos(540,1612)\fad(60,80)}{\c&H00FFFFFF&}{\k22}TU {\c&H00FFFFFF&}{\k43}N'AURAIS {\c&H00FFFFFF&}{\k42}JAMAIS {\c&H00FFFFFF&}{\k38}DÛ...
+Dialogue: 0,0:00:46.34,0:00:47.60,TikTok,luna,0,0,0,,{\pos(540,1612)\fad(60,80)}{\c&H004646FF&}{\k23}ME {\c&H004646FF&}{\k84}RÉVEILLER.

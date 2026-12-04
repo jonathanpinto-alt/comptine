@@ -141,6 +141,17 @@ class Etat:
         self.cy = melange(c0[1], c1[1], k)
         self.dx = self.dy = 0.0
         self.ralenti = 1.0
+        if pl.proche:
+            # gros plan : la caméra cadre le visage du personnage (au tiers supérieur de l'écran)
+            for pe in pl.persos:
+                if pe.nom == pl.proche:
+                    nom = pe.nom + ("_vol" if pe.pose == "vol" else "")
+                    m = meta_persos().get(nom)
+                    if m and "tete" in m:
+                        x, y, h = position_perso(pm, pe, tp)
+                        tx = (1 - m["tete"][0]) if pe.flip else m["tete"][0]
+                        self.cx = x + (tx - 0.5) * h
+                        self.cy = y - (m["pieds"] - m["tete"][1]) * h + 0.07 / self.zoom
         for nom, ancre, prm in pl.fx:
             if nom == "tremble":
                 t0 = pm.t(ancre)
@@ -550,7 +561,7 @@ def appliquer_fx_fond(img, et):
         elif nom == "flashback":
             pass
         elif nom == "rayons_soleil":
-            rayons_lumiere(img, t, (W * 0.5, H * 0.18), (255, 220, 160), 0.22)
+            rayons_lumiere(img, t, (W * 0.5, H * 0.18), (255, 220, 160), 0.10)
 
 
 def ombre_haut(img, t, opac=1.0):
@@ -630,8 +641,8 @@ def appliquer_fx_avant(img, et, infos):
             k = math.sin(math.pi * min(1, u / prm.get("d", 1.5)))
             r = int(infos["neo"]["taille"] * 0.07)
             for p in infos["neo"]["yeux"]:
-                ajouter(img, halo(r * 3, (60, 160, 255), 1.4), (p[0] - r * 3, p[1] - r * 3), k * 1.2)
-                ajouter(img, halo(r, (220, 245, 255), 1.0), (p[0] - r, p[1] - r), k)
+                ajouter(img, halo(r * 2, (60, 160, 255), 1.6), (p[0] - r * 2, p[1] - r * 2), k * 0.6)
+                ajouter(img, halo(max(2, r // 2), (220, 245, 255), 1.0), (p[0] - r // 2, p[1] - r // 2), k * 0.6)
         elif nom == "yeux_silhouette":
             for qui, inf in infos.items():
                 if inf.get("silhouette") and "yeux" in inf:
@@ -661,13 +672,13 @@ def appliquer_fx_avant(img, et, infos):
             c = inf["centre"]
             r = int(inf["taille"] * 0.55)
             pul = 0.8 + 0.2 * math.sin(t * 8)
-            ajouter(img, halo(r, (40, 140, 255), 1.2), (c[0] - r, c[1] - r), 0.55 * pul)
+            ajouter(img, halo(r, (40, 140, 255), 1.6), (c[0] - r, c[1] - r), 0.28 * pul)
             particules(91, 40, t, img, zone=(c[0] / W - 0.18, c[1] / H - 0.2, c[0] / W + 0.18, c[1] / H + 0.15),
                        couleur=(100, 190, 255), taille=(3, 8), vitesse=0.02, montee=0.25)
             if "yeux" in inf:
-                rr = int(inf["taille"] * 0.06)
+                rr = int(inf["taille"] * 0.05)
                 for p in inf["yeux"]:
-                    ajouter(img, halo(rr * 3, (80, 180, 255), 1.4), (p[0] - rr * 3, p[1] - rr * 3), 1.0)
+                    ajouter(img, halo(rr * 2, (80, 180, 255), 1.6), (p[0] - rr * 2, p[1] - rr * 2), 0.45)
         elif nom == "rayons":
             rayons_lumiere(img, t, (W / 2, H * 0.55), (120, 190, 255), 0.35 * min(1, u / 0.8))
         elif nom == "rayon" and prm.get("de") in infos and u < prm.get("d", 2):
@@ -837,7 +848,7 @@ def etalonner(img, et, assomb=0.0, rouge=False):
     # flash-back : sépia + grain
     if any(n == "flashback" for n, _, _ in pl.fx):
         g = arr.mean(axis=2, keepdims=True)
-        arr = g * np.array([1.12, 0.86, 0.66]) * 0.7 + arr * 0.3
+        arr = (g * np.array([1.12, 0.86, 0.66]) * 0.7 + arr * 0.3) * 0.72
     if assomb:
         if rouge:
             arr = arr * (1 - assomb) + arr * np.array([0.9, 0.2, 0.25]) * assomb * 0.8
@@ -850,7 +861,7 @@ def etalonner(img, et, assomb=0.0, rouge=False):
     arr *= vignette()[..., None]
     # grain
     rng = np.random.default_rng(int(et.t * FPS) % 997)
-    arr += rng.normal(0, 3.2, (H // 4, W // 4, 1)).repeat(4, 0).repeat(4, 1)
+    arr += rng.normal(0, 2.2, (H // 4, W // 4, 1)).repeat(4, 0).repeat(4, 1)
     return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
 
 
@@ -976,7 +987,7 @@ def dessiner_sous_titres(img, ep, et):
             coul = COUL[st] if st else (255, 255, 255)
             if not st and parle:
                 coul = (255, 236, 150) if actif.qui == "nar" else COUL_PERSO[actif.qui]
-            taille = int(86 * (0.6 + 0.4 * k) * (1.12 if (st and parle) else 1.0))
+            taille = int(86 * (0.6 + 0.4 * k))
             ff = police(max(20, taille))
             cx = x + (wdt - d.textlength(" ", font=f)) / 2
             dy = (1 - k) * 25
@@ -1040,16 +1051,16 @@ def carte_fin(img, et):
     mots = question.split()
     lignes, cur = [], ""
     for m in mots:
-        if d.textlength((cur + " " + m).strip(), font=police(52)) > W * 0.8:
+        if d.textlength((cur + " " + m).strip(), font=police(62)) > W * 0.84:
             lignes.append(cur)
             cur = m
         else:
             cur = (cur + " " + m).strip()
     lignes.append(cur)
     for i, l in enumerate(lignes):
-        texte_contour(d, (W / 2, H * 0.50 + i * 66), l, police(52), (255, 255, 255, int(255 * k2)), contour=6)
+        texte_contour(d, (W / 2, H * 0.50 + i * 78), l, police(62), (255, 255, 255, int(255 * k2)), contour=7)
     k3 = lisse((tp - 1.0) / 0.4)
-    yb = H * 0.50 + len(lignes) * 66 + 50
+    yb = H * 0.50 + len(lignes) * 78 + 50
     d.rounded_rectangle((W / 2 - 250, yb - 42, W / 2 + 250, yb + 42), radius=42, fill=(255, 60, 90, int(235 * k3)))
     d.text((W / 2, yb), "ABONNE-TOI", font=police(50), fill=(255, 255, 255, int(255 * k3)), anchor="mm")
     glow = calq.filter(ImageFilter.GaussianBlur(16))
@@ -1109,7 +1120,7 @@ def composer_plan(ep, pm, tp, t, parole):
             rouge = prm.get("rouge", False)
         if nom == "ombre_recule":
             pass
-    img = bloom(img, 0.32)
+    img = bloom(img, 0.10 if pl.decor == "royaume" else 0.30)
     img = etalonner(img, et, assomb, rouge)
     if pl.titre:
         carte_titre(img, et)
@@ -1190,7 +1201,8 @@ def rendre_video(ep, parole, audio, sortie, dossier, processus=None, images=None
             if fait % (taille * 10) < taille:
                 print(f"   {fait}/{n} images", flush=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(dossier / "%05d.jpg"),
-                    "-i", str(audio), "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-i", str(audio), "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M",
+                    "-pix_fmt", "yuv420p",
                     "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
                     str(sortie)], check=True)
 

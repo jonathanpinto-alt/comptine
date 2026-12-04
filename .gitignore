@@ -6,3 +6,4 @@ modeles/
 sortie_serie/tmp/
 sortie_serie/apercu_*.png
 sortie_serie/test.*
+sortie_serie/*.wav

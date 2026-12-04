@@ -610,7 +610,10 @@ def luna(e, rot=16, ailes=False, corps=True):
 
 
 # ═══════════════════════════════════════════════════════════  MORGAN (corbeau)
-def morgan(e, rot=16, vol=False):
+def morgan(e, rot=34, vol=False):
+    e = dict(e)
+    e["lid"] = max(e["lid"], 0.24)            # regard plus sombre, paupières mi-closes
+    e["incl"] = e["incl"] + 6
     plume = mat("morgan_plume", "#1b1e2e", rough=0.5, coat=0.25, metal=0.1, sheen=0.8, fourrure=0.6)
     plume2 = mat("morgan_plume2", "#262b44", rough=0.45, coat=0.3, metal=0.15, sheen=0.7, fourrure=0.5)
     argent = mat("morgan_argent", "#9aa3b8", rough=0.45, sheen=0.5, fourrure=0.25)
@@ -645,9 +648,9 @@ def morgan(e, rot=16, vol=False):
     # bec (s'ouvre pour parler)
     ouvert = e["bouche"] in ("parle", "rire", "parle_triste", "cri", "o_grand", "crie")
     ang = {"parle": 14, "rire": 16, "parle_triste": 10, "cri": 24, "o_grand": 20, "crie": 22}.get(e["bouche"], 0)
-    sup = cone("bec_sup", (0, -0.86, 2.33 + zc), 0.21, 0.0, 0.82, bec, rot=(97, 0, 0))
+    sup = cone("bec_sup", (0, -0.98, 2.30 + zc), 0.22, 0.0, 1.05, bec, rot=(100, 0, 0))
     sup.scale = (1.0, 0.75, 1.0)
-    inf = cone("bec_inf", (0, -0.76, 2.20 + zc), 0.15, 0.0, 0.62, bec, rot=(95 - ang * (1 if ouvert else 0), 0, 0))
+    inf = cone("bec_inf", (0, -0.86, 2.16 + zc), 0.16, 0.0, 0.80, bec, rot=(95 - ang * (1 if ouvert else 0), 0, 0))
     inf.scale = (0.9, 0.6, 1.0)
     if ouvert:
         ell("gorge", (0, -0.56, 2.22 + zc), (0.1, 0.12, 0.06), mat("cavite", "#5a1424", rough=0.6))
@@ -1174,13 +1177,13 @@ def decor_foret_detruite(rnd):
 
 
 def decor_royaume(rnd):
-    monde("#ffb38a", 1.4, haut="#7a8cff", brume="#ffd0b0", densite=0.004)
+    monde("#ff9a6a", 0.9, haut="#5a6cf0", brume="#ffc8a0", densite=0.0015)
     lumiere("soleil", "SUN", (0, 0, 10), (75, 0, 180), 3.5, "#ffd2a0", taille=3)
     lumiere("ambiance", "AREA", (0, -6, 8), (20, 0, 0), 300, "#ffe0f0", taille=12, ombre=False)
     ell("soleil", (0, 120, 16), 7, mat("soleil", "#fff0c0", em=8.0))
     sol("#5fbf6a", bosses=0.3)
     colline = ell("colline", (0, 32, -6), (26, 14, 10), mat("colline", "#4caf62", rough=0.8, fourrure=0.8), seg=48)
-    blanc = mat("pierre_blanche", "#f4f0ff", rough=0.4, sss=0.1)
+    blanc = mat("pierre_blanche", "#e2dcf4", rough=0.4, sss=0.1)
     toit = mat("toit_cristal", "#5aa8ff", rough=0.1, coat=1.0, em=0.4)
     toit2 = mat("toit_violet", "#9a6bff", rough=0.1, coat=1.0, em=0.4)
     or_ = mat("or", "#ffcf5a", rough=0.18, metal=1.0)

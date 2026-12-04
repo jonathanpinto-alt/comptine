@@ -213,7 +213,7 @@ EP2 = dict(num=2, titre="LE SECRET", plans=[
          fx=[("plumes", 0.2, {"n": 18}), ("tremble", 0.3, {"d": 0.4, "a": 8}), ("brume", 0, {})],
          sfx=[("boom", 0.0), ("ailes", 0.0), ("ailes", 0.4), ("vent", 0.0, {"d": 2})], pre=1.1, st_y=0.30),
     Plan("foret_interdite", cam=(1.6, 1.7, (0.4, 0.62), (0.42, 0.62)), mus="mystere",
-         persos=[Perso("morgan", 0.62, 0.84, 0.46, expr="neutre", flip=True),
+         persos=[Perso("morgan", 0.64, 0.86, 0.40, expr="neutre", flip=True),
                  Perso("luna", 0.30, 0.78, 0.19, expr="colere", anim="vol")],
          lignes=[L("luna", "Alors dis-la-nous !", expr="colere"),
                  L("morgan", "Certaines vérités... !détruisent! ceux qui les entendent.", expr="triste", pause=0.5)],
@@ -251,14 +251,14 @@ EP3 = dict(num=3, titre="LA TRAHISON", plans=[
     # Néo trouve le symbole
     Plan("ruines", cam=(1.3, 1.15, (0.45, 0.68), (0.5, 0.58)), mus="mystere",
          persos=[Perso("neo", 0.38, 0.92, 0.28, expr="surpris"),
-                 Perso("morgan", 0.75, 0.535, 0.30, expr="triste", flip=True, entree="fondu", t_entree="E0+0.1")],
+                 Perso("morgan", 0.74, 0.525, 0.30, expr="triste", flip=True, entree="fondu", t_entree="E0+0.1")],
          lignes=[L("neo", "Ce symbole... c'est le même que sur le collier de *Morgan*.", expr="surpris", pause=0.5),
                  L("morgan", "Oui. J'étais le *gardien* du royaume.", expr="triste"),
                  L("neo", "Le gardien ?!", expr="surpris")],
          fx=[("medaillon_sol", 0, {"x": 0.62, "y": 0.88}), ("lucioles", 0, {"n": 25})],
          sfx=[("ailes", "E0"), ("bourdon_magique", "E0", {"d": 4})], st_y=0.30),
     # Flash-back : la porte ouverte
-    Plan("royaume", cam=(1.1, 1.25, (0.5, 0.5), (0.5, 0.45)), mus="triste", teinte=(1.15, 0.80, 0.70),
+    Plan("royaume", cam=(1.1, 1.25, (0.5, 0.5), (0.5, 0.45)), mus="triste", teinte=(1.0, 0.82, 0.74),
          lignes=[L("morgan", "Une nuit, une voix m'a promis... tout ce que je désirais.", off=True, pause=0.3),
                  L("morgan", "Alors j'ai ^ouvert la porte^.", off=True, vitesse=0.85, pause=0.3),
                  L("nar", "Et l'obscurité a !tout englouti!.", pause=0.6)],
@@ -296,7 +296,7 @@ EP3 = dict(num=3, titre="LA TRAHISON", plans=[
                  Perso("morgan", 0.78, 0.50, 0.32, pose="vol", expr="colere", entree="droite", t_entree="L0-0.6",
                        flip=True)],
          lignes=[L("morgan", "!Elle est revenue! ! *Courez* !", expr="colere", vitesse=1.1, pause=0.3)],
-         fx=[("ombre_geante", 0, {"d": 6.0}), ("tremble", 0.0, {"d": 6.0, "a": 10}), ("braises", 1.0, {}),
+         fx=[("ombre_geante", 0, {"d": 2.6}), ("tremble", 0.0, {"d": 6.0, "a": 10}), ("braises", 1.0, {}),
              ("engloutir", "E0+0.6", {"d": 1.6})],
          sfx=[("grondement", 0, {"d": 6}), ("rugissement", 0.5), ("explosion", 1.6), ("explosion", "E0+0.8"),
               ("boom", "E0+1.8")], pre=1.4, post=1.9, st_y=0.30),
@@ -354,7 +354,8 @@ EP4 = dict(num=4, titre="LE SACRIFICE", plans=[
                  Perso("morgan", 0.85, 0.50, 0.30, pose="vol", expr="colere", flip=True,
                        vers={"x": 0.70, "y": 0.66, "h": 0.36, "t0": 0.3, "t1": 1.0})],
          lignes=[L("neo", "MORGAN, !NON! !", expr="peur", vitesse=1.0, pause=0.8)],
-         fx=[("vague_noire", 0.6, {"d": 1.2}), ("flash", 1.2, {}), ("plumes", 1.2, {"n": 30}),
+         fx=[("ombre_geante", 0, {"fixe": True}), ("vague_noire", 0.6, {"d": 1.2}), ("flash", 1.2, {}),
+             ("plumes", 1.2, {"n": 30}),
              ("ralenti", 1.2, {}), ("tremble", 1.2, {"d": 0.8, "a": 12})],
          sfx=[("souffle_noir", 0.5), ("impact", 1.2), ("sub", 1.25)], pre=1.3, post=1.0, st_y=0.33),
     # Les derniers mots de Morgan
@@ -384,7 +385,7 @@ EP4 = dict(num=4, titre="LE SACRIFICE", plans=[
          fx=[("aura", 0, {"qui": "neo"}), ("cle_levee", 0.2, {}), ("rayons", 0.5, {}), ("flash", "F-0.15", {})],
          sfx=[("pouvoir", 0, {"d": 3}), ("montee", "F", {"d": 2.0}), ("boom", "F")], post=1.0, st_y=0.33),
     # Le royaume renaît
-    Plan("royaume", cam=(1.2, 1.0, (0.5, 0.62), (0.5, 0.5)), mus="renaissance",
+    Plan("royaume", cam=(1.2, 1.0, (0.5, 0.62), (0.5, 0.5)), mus="renaissance", teinte=(0.9, 0.88, 0.9),
          persos=[Perso("neo", 0.36, 0.93, 0.25, expr="joie"),
                  Perso("luna", 0.62, 0.84, 0.16, expr="joie", anim="vol", flip=True)],
          lignes=[L("nar", "Et le royaume oublié... ^revit le jour^.", pause=0.4),
@@ -394,13 +395,13 @@ EP4 = dict(num=4, titre="LE SACRIFICE", plans=[
              ("larmes", 0, {"qui": "luna", "d": 3})],
          sfx=[("magie", 0.1), ("oiseaux", 1.0, {"d": 7})], st_y=0.32),
     # L'œil rouge
-    Plan("royaume", cam=(1.0, 1.15, (0.5, 0.4), (0.5, 0.32)), mus="final", trans="noir",
+    Plan("royaume", cam=(1.0, 1.15, (0.5, 0.4), (0.5, 0.32)), mus="final", trans="noir", teinte=(0.9, 0.88, 0.9),
          persos=[Perso("neo", 0.36, 0.93, 0.25, expr="peur"),
                  Perso("luna", 0.62, 0.84, 0.16, expr="peur", anim="vol", flip=True)],
          lignes=[L("nar", "Mais l'histoire... ne fait que !commencer!.", vitesse=0.78, pause=0.4)],
-         fx=[("assombrir", 0, {"d": 2.0, "a": 0.55, "rouge": True}), ("oeil_rouge", 0.9, {})],
+         fx=[("assombrir", 0, {"d": 2.0, "a": 0.72, "rouge": True}), ("oeil_rouge", 0.9, {})],
          sfx=[("drone", 0, {"d": 9}), ("oeil", 0.9), ("boom", 1.4)], pre=2.2, post=0.3, min=6.6,
-         fin=("FIN DE LA SAISON 1", "Abonne-toi pour découvrir la suite"), st_y=0.72),
+         fin=("FIN DE LA SAISON 1", "Abonne-toi pour découvrir la suite"), st_y=0.80),
 ])
 
 EPISODES = [EP1, EP2, EP3, EP4]

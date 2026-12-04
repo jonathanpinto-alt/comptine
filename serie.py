@@ -6,6 +6,7 @@
     python serie.py --apercu 1:12.5     # une image PNG de l'épisode 1 à t = 12,5 s
     python serie.py --audio-seulement   # voix, musique, mixage et sous-titres
     python serie.py --refaire-3d        # refaire les rendus Blender (sinon en cache)
+    python serie.py --4k                # ajoute une version 2160x3840 de chaque épisode
 """
 import argparse
 import json
@@ -57,6 +58,8 @@ def main():
     ap.add_argument("--refaire-3d", action="store_true")
     ap.add_argument("--processus", type=int, default=None)
     ap.add_argument("--images", type=int, default=None, help="(test) nombre d'images à rendre")
+    ap.add_argument("--4k", dest="uhd", action="store_true",
+                    help="ajoute une version 2160x3840 (agrandissement Lanczos + accentuation)")
     args = ap.parse_args()
 
     for p in ("ffmpeg", "ffprobe", "fluidsynth", "espeak-ng"):
@@ -104,6 +107,13 @@ def main():
         rendu.rendre_video(ep, env, audio, video, C.TMP / f"images_ep{num}", args.processus, args.images)
         dv = duree_media(video)
         bilan.append((num, ep.titre, dv))
+        if args.uhd:
+            uhd = base.parent / (base.name + "_4k.mp4")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf",
+                            "scale=2160:3840:flags=lanczos,unsharp=5:5:0.6", "-c:v", "libx264", "-preset", "slow",
+                            "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(uhd)],
+                           check=True)
+            print(f"   ✓ {uhd.name} (2160x3840)")
         print(f"   ✓ {video.name} : {dv:.1f} s ({(time.time() - t0) / 60:.1f} min)")
         shutil.rmtree(C.TMP / f"images_ep{num}", ignore_errors=True)
     for num, titre, dv in bilan:
