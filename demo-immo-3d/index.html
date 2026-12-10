@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pierre & Ciel Immobilier</title>
+<meta name="claude:search" content="Site de démonstration d'une agence immobilière avec une maquette 3D interactive de maison. On fait tourner la maison à la souris, on change de vue, on passe en mode nuit et on choisit une annonce pour reconstruire le modèle 3D. Style ciel bleu, typographie grasse, cartes d'annonces et formulaire d'estimation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, confiant, une agence de quartier moderne
+   IDEA: la maquette d'architecte posée sur la table de l'agence
+   PICTURE: une maison 3D sur une pastille de gazon, sous un grand ciel
+   COLOUR and TYPE: ciel #a9d3ee, encre #13202b, accent jaune fenêtre #f2b632 ; Archivo 800 + Archivo
+   LAYOUT: titre en haut, scène 3D pleine largeur, annonces, services, estimation, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#13202b,#e8eef3);--soft:light-dark(#eef5fa,#17232f);--line:light-dark(#d5e2ec,#2a3a4a);--mute:light-dark(#4b5d6c,#9fb2c2);--acc:#f2b632;--deep:#13202b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}h3{font-size:20px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo svg{width:28px;height:28px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:600;padding:8px 0}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;background:var(--deep);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.y{background:var(--acc);color:#13202b}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-bottom:24px}
+.top p{margin:0 0 16px;color:var(--mute);font-size:17px;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.stage{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(#8fc5e8,#e4f1f8 75%);transition:background .8s}
+.stage.night{background:linear-gradient(#0b1628,#263d63 80%)}
+.fig{position:relative;height:clamp(360px,58vh,560px);cursor:grab}
+.fig:active{cursor:grabbing}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.info{position:absolute;left:16px;bottom:16px;background:#fff;color:#13202b;border-radius:16px;padding:14px 18px;max-width:300px;box-shadow:0 10px 30px #13202b33}
+.info b{display:block;font-size:20px;line-height:1.15}
+.info .px{font-size:22px;font-weight:800;margin-top:6px;white-space:nowrap}
+.info small{color:#4b5d6c;font-size:14px}
+.tools{position:absolute;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:60%}
+.tools button{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:#ffffffe6;color:#13202b;font:600 14px Archivo,sans-serif;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--acc)}
+.hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#13202bb3;color:#fff;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.pick{display:flex;gap:10px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x mandatory}
+.pick button{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;text-align:left}
+.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.soft{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .px{font-size:24px;font-weight:800;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;background:var(--soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.card .btn{margin-top:auto;align-self:flex-start}
+.svc p{color:var(--mute);margin:8px 0 0}
+.svc svg{width:44px;height:44px;margin-bottom:10px}
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:start}
+form{display:grid;gap:14px;max-width:520px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select{font:16px Archivo,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{background:var(--acc);color:#13202b;border-radius:14px;padding:14px 16px;font-weight:600}
+.dark{background:var(--deep);color:#e8eef3}
+.dark p,.dark li{color:#b8c7d4}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.contact h3{margin-bottom:6px;color:#fff}
+.contact p{margin:0;white-space:pre-line}
+footer{font-size:13px;color:#9fb2c2;border-top:1px solid #2a3a4a;margin-top:32px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:800px){.top,.est{grid-template-columns:1fr}}
+@media(max-width:600px){.links{display:none}.nav{flex-wrap:nowrap;justify-content:space-between}.nav .btn{padding:0 14px;font-size:14px}.info{position:static;max-width:none;border-radius:0;box-shadow:none}.tools{left:10px;right:10px;bottom:auto;top:10px;max-width:none;justify-content:center}.hint{display:none}.row2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage{transition:none}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v13H4z" fill="#13202b"/><rect x="13" y="18" width="6" height="10" fill="#f2b632"/><circle cx="24" cy="7" r="3" fill="#f2b632"/></svg>Pierre & Ciel</a>
+  <div class="links"><a href="#biens">Nos biens</a><a href="#services">Services</a><a href="#estimation">Estimation</a><a href="#contact">Contact</a></div>
+  <a class="btn y" href="#contact">Prendre rendez-vous</a>
+</nav></header>
+
+<main id="top">
+<section class="band in">
+  <div class="top">
+    <h1>Faites le tour de la maison avant même de vous déplacer.</h1>
+    <div>
+      <p>Chaque bien de l'agence a sa maquette 3D. Faites-la tourner, regardez le jardin, voyez-la de nuit, puis venez la visiter en vrai.</p>
+      <div class="cta"><a class="btn" href="#biens">Voir les biens</a><a class="btn alt" href="#estimation">Estimer ma maison</a></div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="fig" id="fig" aria-label="Maquette 3D de la maison sélectionnée. Faites glisser pour la faire tourner."></div>
+    <div class="hint" id="hint">Glissez pour faire tourner la maison</div>
+    <div class="info" id="info"></div>
+    <div class="tools" role="group" aria-label="Vues de la maquette">
+      <button data-v="facade">Façade</button><button data-v="jardin">Jardin</button><button data-v="dessus">Vue du dessus</button><button id="nuit" aria-pressed="false">Mode nuit</button>
+    </div>
+  </div>
+  <div class="pick" id="pick" role="group" aria-label="Choisir un bien"></div>
+  <p class="note">Démo : agence, annonces, prix et coordonnées sont fictifs.</p>
+</section>
+
+<section class="band soft" id="biens"><div class="in">
+  <h2>Nos biens du moment</h2>
+  <p style="color:var(--mute);margin:0 0 24px">Trois maisons autour de Bordeaux, chacune avec sa maquette 3D.</p>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band in" id="services">
+  <h2>Ce que l'agence fait pour vous</h2>
+  <div class="grid svc" style="margin-top:24px">
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="18" width="36" height="22" rx="4" fill="#a9d3ee"/><path d="M8 18 22 6l14 12" fill="none" stroke="#13202b" stroke-width="3"/><rect x="18" y="26" width="8" height="14" fill="#f2b632"/></svg><h3>Vendre</h3><p>Photos, maquette 3D et diffusion sur les grands portails. Vous suivez chaque visite depuis votre téléphone.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="19" cy="19" r="12" fill="#a9d3ee" stroke="#13202b" stroke-width="3"/><path d="m28 28 10 10" stroke="#13202b" stroke-width="4" stroke-linecap="round"/></svg><h3>Acheter</h3><p>On fait le tri pour vous : seulement les biens qui correspondent à votre budget et à votre quartier.</p></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="6" fill="#a9d3ee"/><path d="M13 30V20M22 30V14M31 30v-6" stroke="#13202b" stroke-width="4" stroke-linecap="round"/></svg><h3>Estimer</h3><p>Une estimation gratuite basée sur les ventes réelles de votre rue, remise en main propre sous 48 h.</p></div>
+  </div>
+</section>
+
+<section class="band soft" id="estimation"><div class="in est">
+  <div><h2>Combien vaut votre maison ?</h2><p style="color:var(--mute)">Laissez-nous quelques informations, un conseiller vous rappelle pour fixer une visite d'estimation. C'est gratuit et sans engagement.</p></div>
+  <form id="form" novalidate>
+    <div class="row2">
+      <label>Type de bien<select id="f-type"><option>Maison</option><option>Appartement</option><option>Terrain</option></select></label>
+      <label>Surface (m²)<input id="f-surf" type="number" inputmode="numeric" min="10" placeholder="120"></label>
+    </div>
+    <label>Ville<input id="f-ville" placeholder="Bordeaux"></label>
+    <label>Téléphone ou e-mail<input id="f-contact" placeholder="06 12 34 56 78"></label>
+    <button class="btn" type="submit">Demander mon estimation</button>
+    <div id="ok" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<section class="band dark" id="contact"><div class="in">
+  <h2 style="color:#fff">Passez nous voir</h2>
+  <div class="contact" style="margin-top:20px">
+    <div><h3>Adresse</h3><p>12 cours de l'Intendance
+33000 Bordeaux</p></div>
+    <div><h3>Téléphone</h3><p>05 00 00 00 00</p></div>
+    <div><h3>Horaires</h3><p>Du mardi au samedi
+9 h 30 – 19 h</p></div>
+  </div>
+  <footer><span>© 2026 Pierre & Ciel Immobilier : agence fictive, site de démonstration</span><a href="#top">Mentions légales</a><a href="#top">Confidentialité</a></footer>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const biens=[
+  {id:'villa',nom:'Villa contemporaine',lieu:'Mérignac',prix:'685 000 €',tags:['5 pièces','142 m²','Piscine','Garage'],txt:'Deux niveaux, grandes baies vitrées et toit-terrasse, sur un jardin de 600 m².',p:{w:8,floors:2,flat:true,wall:0xf4f1ea,roof:0x2e3740,pool:true,garage:true}},
+  {id:'famille',nom:'Maison familiale',lieu:'Pessac',prix:'429 000 €',tags:['4 pièces','108 m²','Garage','Jardin'],txt:'De plain-pied, au calme, à dix minutes du tram. Idéale pour une première maison.',p:{w:8,floors:1,flat:false,wall:0xe9d9bf,roof:0x9a4f3a,pool:false,garage:true}},
+  {id:'longere',nom:'Longère rénovée',lieu:'Saint-Émilion',prix:'512 000 €',tags:['6 pièces','165 m²','Piscine','Vue vignes'],txt:'Pierre apparente et toit d\'ardoise, rénovée en 2024, avec piscine face aux vignes.',p:{w:11,floors:1,flat:false,wall:0xd9cdb8,roof:0x3b4652,pool:true,garage:false}}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#pick').innerHTML=biens.map(b=>`<button data-id="${b.id}" aria-pressed="false">${esc(b.nom)}<br><small style="font-weight:400">${esc(b.lieu)} · ${esc(b.prix)}</small></button>`).join('');
+$('#cards').innerHTML=biens.map(b=>`<article class="card"><small style="color:var(--mute)">${esc(b.lieu)}</small><h3>${esc(b.nom)}</h3><div class="px">${esc(b.prix)}</div><div class="tags">${b.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p style="margin:0;color:var(--mute)">${esc(b.txt)}</p><button class="btn" data-id="${b.id}">Voir en 3D</button></article>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fig=$('#fig');
+let ok3d=!!window.THREE&&!!THREE.OrbitControls;
+let R,S,C,ctl,house,sun,hemi,goal=null;
+const glass=ok3d?new THREE.MeshStandardMaterial({color:0x9cc3d9,roughness:.15,metalness:.3,emissive:0xffc46b,emissiveIntensity:0}):null;
+const mats={};
+const mat=c=>mats[c]||(mats[c]=new THREE.MeshStandardMaterial({color:c,roughness:.85}));
+function box(w,h,d,m,x,y,z,g){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof m==='number'?mat(m):m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o}
+function tree(x,z,s){const t=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.25*s,1.6*s,8),mat(0x6b4a32));t.position.set(x,.8*s,z);t.castShadow=true;S.add(t);
+  const f=new THREE.Mesh(new THREE.IcosahedronGeometry(1.3*s,1),mat(0x5f9450));f.position.set(x,2.3*s,z);f.castShadow=true;S.add(f)}
+function win(g,x,y,z,side){const fw=side?.1:1.4,fd=side?1.4:.1;box(fw,1.5,fd,0xffffff,x,y,z,g);box(side?.14:1.15,1.25,side?1.15:.14,glass,x,y,z,g)}
+function build(p){
+  if(house){house.traverse(o=>o.geometry&&o.geometry.dispose());S.remove(house)}
+  house=new THREE.Group();S.add(house);
+  const W=p.w,D=6,FH=2.8,H=p.floors*FH;
+  box(W+.4,.3,D+.4,0x9aa3a8,0,.15,0,house);
+  box(W,H,D,p.wall,0,.3+H/2,0,house);
+  for(let f=0;f<p.floors;f++){const y=.3+f*FH+1.5;
+    const xs=[];for(let x=-W/2+1.4;x<=W/2-1.3;x+=2.4)xs.push(x);
+    xs.forEach(x=>{if(!(f===0&&Math.abs(x)<1.3))win(house,x,y,D/2+.02,false);win(house,x,y,-D/2-.02,false)});
+    win(house,W/2+.02,y,0,true);win(house,-W/2-.02,y,0,true)}
+  box(1.2,2.2,.12,0x6b4a32,0,1.4,D/2+.04,house);
+  box(.1,.1,.1,0xf2b632,.4,1.4,D/2+.12,house);
+  if(p.flat){box(W+.5,.35,D+.5,p.roof,0,.3+H+.17,0,house);box(W+.5,.5,.15,p.roof,0,.3+H+.5,D/2+.18,house);box(W+.5,.5,.15,p.roof,0,.3+H+.5,-D/2-.18,house)}
+  else{const s=new THREE.Shape(),hd=D/2+.5;s.moveTo(-hd,0);s.lineTo(hd,0);s.lineTo(0,2.5);s.lineTo(-hd,0);
+    const g=new THREE.ExtrudeGeometry(s,{depth:W+.8,bevelEnabled:false});g.translate(0,0,-(W+.8)/2);g.rotateY(Math.PI/2);
+    const r=new THREE.Mesh(g,mat(p.roof));r.position.y=.3+H;r.castShadow=true;house.add(r);
+    box(.6,1.6,.6,0x7d7468,W/4,.3+H+1.6,-1,house)}
+  if(p.garage){const gx=W/2+1.8;box(3.4,2.6,5,p.wall,gx,1.3+.15,.5,house);box(3.7,.3,5.3,p.flat?p.roof:0x5a6470,gx,2.9,.5,house);
+    box(2.6,2.1,.08,0xc9d0d5,gx,1.2,3.02,house);box(2.4,.08,2,0xb0b5b8,gx,.04,4.1,house)}
+  if(p.pool){box(5,.1,3.2,0xf2efe8,-1,.05,-7.2,house);box(4.4,.08,2.6,new THREE.MeshStandardMaterial({color:0x3fa6d8,roughness:.1,metalness:.2}),-1,.12,-7.2,house);
+    box(7,.08,2.2,0xc49a6c,0,.04,-4.2,house)}
+  box(1.4,.06,6,0xbfc4c6,0,.03,6.1,house);
+}
+function setView(v){const d={facade:[3,6,21],jardin:[-4,8,-20],dessus:[.1,27,.1]}[v];ctl.autoRotate=false;goal=new THREE.Vector3(...d);
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function night(on){$('#stage').classList.toggle('night',on);$('#nuit').setAttribute('aria-pressed',on);$('#nuit').textContent=on?'Mode jour':'Mode nuit';
+  if(!ok3d)return;sun.intensity=on?.12:1;hemi.intensity=on?.25:.75;hemi.color.set(on?0x5068a0:0xdfefff);glass.emissiveIntensity=on?1.1:0;glass.color.set(on?0xffd890:0x9cc3d9)}
+function init(){
+  R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+  fig.appendChild(R.domElement);S=new THREE.Scene();C=new THREE.PerspectiveCamera(35,1,.1,200);C.position.set(16,10,18);
+  ctl=new THREE.OrbitControls(C,R.domElement);Object.assign(ctl,{enableDamping:true,enablePan:false,enableZoom:false,autoRotate:!reduce,autoRotateSpeed:.7,minPolarAngle:.05,maxPolarAngle:1.42});ctl.target.set(0,1.8,0);
+  ctl.addEventListener('start',()=>{goal=null;ctl.autoRotate=false;$('#hint').style.opacity=0;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',false))});
+  hemi=new THREE.HemisphereLight(0xdfefff,0x4d6b3a,.75);S.add(hemi);
+  sun=new THREE.DirectionalLight(0xfff1d6,1);sun.position.set(10,18,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15});S.add(sun);
+  const gr=new THREE.Mesh(new THREE.CylinderGeometry(13,13.4,.6,72),mat(0x5f9a4c));gr.position.y=-.3;gr.receiveShadow=true;S.add(gr);
+  const soil=new THREE.Mesh(new THREE.CylinderGeometry(13.4,12.6,1.2,72),mat(0x7a5a3e));soil.position.y=-1.2;S.add(soil);
+  [[-9,4,1],[9.5,-5,1.2],[-8,-7,.9],[10,6,.8],[-10,-1,.7]].forEach(t=>tree(...t));
+  const ro=new ResizeObserver(()=>{const w=fig.clientWidth,h=fig.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<600?48:35;C.updateProjectionMatrix()});ro.observe(fig);
+  (function loop(){requestAnimationFrame(loop);if(goal){C.position.lerp(goal,reduce?1:.06);if(C.position.distanceTo(goal)<.05)goal=null}ctl.update();R.render(S,C)})();
+}
+function select(id,scroll){const b=biens.find(x=>x.id===id);if(!b)return;
+  $('#info').innerHTML=`<small>${esc(b.lieu)}</small><b>${esc(b.nom)}</b><small>${esc(b.tags.join(' · '))}</small><div class="px">${esc(b.prix)}</div>`;
+  document.querySelectorAll('#pick button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id===id));
+  if(ok3d)build(b.p);if(scroll)$('#stage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+try{if(ok3d)init()}catch(e){ok3d=false}
+if(!ok3d)fig.innerHTML='<p style="padding:40px;text-align:center;color:#13202b">La 3D n\'a pas pu se charger sur cet appareil. Les annonces restent consultables ci-dessous.</p>';
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id],[data-v]');if(!t)return;
+  if(t.dataset.v){if(ok3d)setView(t.dataset.v)}else select(t.dataset.id,!!t.closest('#cards'))});
+$('#nuit').addEventListener('click',()=>night($('#nuit').getAttribute('aria-pressed')!=='true'));
+$('#form').addEventListener('submit',e=>{e.preventDefault();const c=$('#f-contact').value.trim(),o=$('#ok');
+  o.className=c?'ok':'';o.textContent=c?'Merci ! Sur le vrai site, un conseiller vous rappellerait sous 48 h. (Démo : rien n\'a été envoyé.)':'Indiquez un téléphone ou un e-mail pour être recontacté.'});
+select('villa',false);
+}
+</script>
+</body>
+</html>
